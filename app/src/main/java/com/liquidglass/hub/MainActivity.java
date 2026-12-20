@@ -133,6 +133,18 @@ public class MainActivity extends Activity {
     // ---------------------------------------------------------------- sites
 
     private void openSite(String key) {
+        String pkg = null;
+if (key.equals("facebook")) pkg = "com.facebook.katana";
+else if (key.equals("youtube")) pkg = "com.google.android.youtube";
+else if (key.equals("tiktok")) pkg = "com.zhiliaoapp.musically";
+else if (key.equals("chatgpt")) pkg = "com.openai.chatgpt";
+else if (key.equals("claude")) pkg = "com.anthropic.claude";
+if (pkg != null) {
+    try {
+        Intent i = getPackageManager().getLaunchIntentForPackage(pkg);
+        if (i != null) { startActivity(i); return; }
+    } catch (Exception e) {}
+}
         String[] cfg = null;
         for (String[] s : SITES) {
             if (s[0].equals(key)) {
