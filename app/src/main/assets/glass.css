@@ -1,0 +1,76 @@
+/* Liquid Glass: lớp CSS được app tự chèn lên mọi trang web trong WebView.
+   Các selector bong bóng chat là "best effort": web đổi tên class thì sửa ở đây. */
+
+/* lớp ánh sáng kính trôi chậm, phủ lên trên, không chặn thao tác */
+html::before {
+  content: "";
+  position: fixed;
+  left: -10%;
+  top: -10%;
+  width: 120%;
+  height: 120%;
+  z-index: 2147483646;
+  pointer-events: none;
+  background:
+    radial-gradient(48vmax 48vmax at 12% 8%, rgba(127, 184, 255, .9), rgba(127, 184, 255, 0) 62%),
+    radial-gradient(44vmax 44vmax at 92% 18%, rgba(180, 162, 255, .8), rgba(180, 162, 255, 0) 62%),
+    radial-gradient(56vmax 56vmax at 64% 98%, rgba(134, 224, 220, .85), rgba(134, 224, 220, 0) 62%),
+    radial-gradient(40vmax 40vmax at 6% 90%, rgba(255, 198, 224, .7), rgba(255, 198, 224, 0) 62%);
+  mix-blend-mode: multiply;
+  opacity: var(--lg-wash, .45);
+  animation: lgDrift 48s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* màng ngọc trai xanh băng rất mỏng */
+html::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483645;
+  pointer-events: none;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, .10),
+    rgba(214, 232, 255, .16) 45%,
+    rgba(255, 255, 255, .08));
+}
+
+@keyframes lgDrift {
+  0%   { transform: translate3d(-3%, -2%, 0) rotate(0deg); }
+  100% { transform: translate3d(4%, 3%, 0) rotate(4deg); }
+}
+
+::selection { background: rgba(127, 184, 255, .45); }
+
+/* bo tròn ảnh/video chưa có bo (class của web có độ ưu tiên cao hơn nên avatar tròn vẫn tròn) */
+img, video { border-radius: 12px; }
+
+/* ---------- bong bóng chat: người dùng ---------- */
+.user-message-bubble-color,
+[data-message-author-role="user"]:not(:has(.user-message-bubble-color)),
+[data-testid="user-message"] {
+  border-radius: 22px !important;
+  background: linear-gradient(145deg, rgba(190, 215, 255, .55), rgba(160, 190, 255, .28)) !important;
+  border: 1px solid rgba(255, 255, 255, .55);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .7), 0 6px 20px rgba(40, 80, 160, .16);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  padding: 10px 16px;
+}
+
+/* ---------- bong bóng chat: trợ lý ---------- */
+[data-message-author-role="assistant"],
+.font-claude-response,
+.font-claude-message {
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .35), rgba(214, 232, 255, .18));
+  border: 1px solid rgba(255, 255, 255, .45);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .6), 0 6px 20px rgba(40, 80, 160, .12);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  backdrop-filter: blur(10px) saturate(150%);
+  padding: 10px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html::before { animation: none; }
+}
